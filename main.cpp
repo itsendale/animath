@@ -1,8 +1,26 @@
-#include <iostream>
+#include "raylib.h"
+
+int main() {
+    const int width = 1280;
+    const int height = 720;
+
+   
+    Image canvas = GenImageColor(width, height, BLACK);
+
+    
+    ImageDrawCircle(
+        &canvas,
+        width / 2,
+        height / 2,
+        100,
+        WHITE
+    );
 
 
-int main(){
+    ExportImage(canvas, "output.png");
 
-    std::cout<<"Welcome to Animath\n";
+   
+    UnloadImage(canvas);
+
     return 0;
 }
